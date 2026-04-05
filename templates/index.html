@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My ToDo App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Tasks to be done</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter a task" required>
+        <button type="submit">Add</button>
+    </form>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            <a href="/toggle/{{ task[0] }}">
+                    {% if task[2] == 1 %}✅{% else %}⬜{% endif %}
+                </a>
+
+            <span class="{% if task[2] == 1 %}completed{% endif %}">
+                {{ task[1] }}
+            </span>
+
+            <span>
+                
+                <a href="/edit/{{ task[0] }}">✏️</a>
+                <a href="/delete/{{ task[0] }}">🗑️</a>
+            </span>
+        </li>
+    {% endfor %}
+</ul>
+</div>
+
+</body>
+</html>
