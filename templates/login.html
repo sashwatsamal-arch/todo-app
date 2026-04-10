@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My ToDo App-login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body> 
+    <div class="wrapper">
+    <div class="container">
+    <h1>Welcome to Sashwat's ToDo App</h1> 
+    <h3 style="text-align: center;">Login to manage your tasks</h3>
+    </div>
+        
+    <div class="container" >
+<h3>Enter credentials to Login</h3>
+<form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+</div>
+</div>
+
+<button class="top-btn" onclick="window.location.href='/signup'" >Create Account</button>
+
+</body>
+</html>

@@ -9,9 +9,12 @@ body {
 .container {
     background: white;
     padding: 20px;
-    width: 350px;
+    width: 500px;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: block;  /* ensures vertical stacking */
+    float: none;     /* removes float */
+    clear: both;      /* pushes below floated elements */
 }
 
 h1 {
@@ -47,7 +50,7 @@ ul {
 }
 
 li {
-    background: #d4d0d0;
+    background: #e9e4e4;
     padding: 10px;
     margin-bottom: 8px;
     display: flex;
@@ -65,4 +68,44 @@ a {
 .completed {
     text-decoration: line-through;
     color: gray;
+}
+
+.top-btn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background-color: rgb(122, 196, 65);
+    color: white;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column; /* stack vertically */
+    gap: 10px; /* space between */
+}
+
+.link {
+    display: block;
+    margin-top: 15px;
+    text-align: left;
+    color: #960a0a;
+    font-weight: bold;
+}
+
+.top-btn-logout {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background-color: rgb(226, 10, 61);
+    color: white;
+    border: 2px solid #ccc;
+    padding: 10px 12px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
 }
